@@ -265,8 +265,8 @@ class Form extends Structure
         if ($this->encryption && $this->encryptionValue) {
             $key = ComponentContext::getSdkContainer()->getConfig()->get('flow_expr_engine.aes_key', 'aes_key') . '_' . $this->key;
             $valueStr = AesUtil::decode($key, $this->encryptionValue);
-            $value = unserialize($valueStr);
-            if ($value instanceof Value) {
+            $value = EncryptedValueUnserializer::unserialize($valueStr);
+            if ($value) {
                 return $value;
             }
         }
